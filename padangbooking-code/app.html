@@ -1,0 +1,219 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>PadangBooking</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
+
+<link rel="stylesheet" href="css/app.css">
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect x="1" y="1" width="28" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="15" y1="1" x2="15" y2="21" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="11" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="6.5" width="4" height="9" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="25" y="6.5" width="4" height="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span id="brand-name">PadangBooking</span> <span class="demo-tag">Trial</span>
+    </div>
+    <nav class="views" role="tablist" aria-label="Choose a view" id="nav"></nav>
+    <div class="acct" id="acct"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="sub-bar" id="sub-bar" hidden style="margin-bottom:20px"></div>
+  <section class="view" id="view-book">
+    <div>
+      <h1>Book a field</h1>
+      <p class="lede" id="book-lede"></p>
+    </div>
+    <div class="days" id="days" aria-label="Choose a day"></div>
+    <div class="book-grid">
+      <div class="panel">
+        <div class="fields" id="fields"></div>
+        <div class="legend">
+          <span><i class="sw"></i>Available</span>
+          <span><i class="sw" style="background:var(--busy)"></i>Booked</span>
+          <span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--surface-2) 0 3px,var(--surface) 3px 6px);border-style:dashed"></i>Closed</span>
+          <span><i class="sw" style="background:var(--pitch);border-color:var(--pitch)"></i>Your selection</span>
+          <span><b class="ref">+ Referee</b>Referee included</span>
+        </div>
+        <div class="slots" id="slots"></div>
+      </div>
+      <aside class="panel summary" id="summary" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="view" id="view-auth" hidden>
+    <div>
+      <h1>Log in or register</h1>
+      <p class="lede">You need an account to book. We use your details to confirm bookings, send reminders and follow up payments.</p>
+    </div>
+    <div class="auth-grid">
+      <div class="panel">
+        <h2>Log in</h2>
+        <form id="login-form" novalidate style="margin-top:12px">
+          <div class="fld"><label for="l-email">Email</label><input id="l-email" type="email" autocomplete="username"></div>
+          <div class="fld"><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password"></div>
+          <p class="err" id="l-err" hidden></p>
+          <button class="btn" type="submit">Log in</button>
+        </form>
+        <div class="demo-box" style="margin-top:16px">
+          <span class="label">Demo accounts</span>
+          <span>Customer: <code>ahmad@example.com</code> / <code>demo1234</code> <button class="btn sm ghost" type="button" data-fill="ahmad@example.com|demo1234">Use</button></span>
+          <span>Admin: <code>admin@covearena.my</code> / <code>admin1234</code> <button class="btn sm ghost" type="button" data-fill="admin@covearena.my|admin1234">Use</button></span>
+          <span>Counter staff: <code>staff@covearena.my</code> / <code>staff1234</code> <button class="btn sm ghost" type="button" data-fill="staff@covearena.my|staff1234">Use</button></span>
+          <span>Field owner: <code>owner@covearena.my</code> / <code>owner1234</code> <button class="btn sm ghost" type="button" data-fill="owner@covearena.my|owner1234">Use</button></span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Register</h2>
+        <form id="reg-form" novalidate style="margin-top:12px">
+          <div class="fld"><label for="r-name">Full name</label><input id="r-name" autocomplete="name"></div>
+          <div class="fld"><label for="r-team">Team name (optional)</label><input id="r-team" autocomplete="off"></div>
+          <div class="fld"><label for="r-phone">Phone (WhatsApp)</label><input id="r-phone" inputmode="tel" autocomplete="tel" placeholder="e.g. 012-345 6789"></div>
+          <div class="fld"><label for="r-email">Email (for confirmations and reminders)</label><input id="r-email" type="email" autocomplete="email"></div>
+          <div class="fld"><label for="r-pass">Password (at least 8 characters)</label><input id="r-pass" type="password" autocomplete="new-password"></div>
+          <p class="note" style="margin:0" id="r-note"></p>
+          <p class="err" id="r-err" hidden></p>
+          <button class="btn" type="submit">Create account</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-mine" hidden>
+    <div>
+      <h1>My bookings</h1>
+      <p class="lede" id="mine-lede"></p>
+    </div>
+    <div class="kpis" id="mine-kpis"></div>
+    <div class="tbl-wrap"><table class="wide" id="mine-up"></table></div>
+    <h2>Past and cancelled</h2>
+    <div class="tbl-wrap"><table class="wide" id="mine-past"></table></div>
+    <div class="panel">
+      <h2>My details</h2>
+      <form class="row-form top" id="me-form" novalidate></form>
+    </div>
+  </section>
+
+  <section class="view" id="view-membership" hidden>
+    <div>
+      <h1>Membership</h1>
+      <p class="lede">Members get discounts applied automatically when they book. Some plans limit how many discounted bookings you can make each month.</p>
+    </div>
+    <div id="mem-mine"></div>
+    <div class="tier-grid" id="tiers"></div>
+  </section>
+
+  <section class="view" id="view-desk" hidden>
+    <div class="toolbar">
+      <div>
+        <h1>Front desk</h1>
+        <p class="lede">Every booking for the day. Record deposits, collect the balance after the game, and handle no-shows, moves and cancellations.</p>
+      </div>
+      <div class="datebar">
+        <button class="btn ghost sm" type="button" id="desk-prev" aria-label="Previous day">‹</button>
+        <div class="fld"><label for="desk-date">Day</label><input type="date" id="desk-date"></div>
+        <button class="btn ghost sm" type="button" id="desk-next" aria-label="Next day">›</button>
+        <button class="btn sm" type="button" id="desk-add">Add booking</button>
+      </div>
+    </div>
+    <div class="panel" id="add-panel" hidden>
+      <h2>Add booking</h2>
+      <p class="note" id="add-note"></p>
+      <form class="row-form top" id="add-form" novalidate></form>
+    </div>
+    <div class="kpis" id="desk-kpis"></div>
+    <div class="tbl-wrap"><table class="wide" id="desk-table"></table></div>
+  </section>
+
+  <section class="view" id="view-customers" hidden>
+    <div class="toolbar">
+      <div>
+        <h1>Customers</h1>
+        <p class="lede">Everyone registered to book, with their membership, credit and anything to follow up.</p>
+      </div>
+      <div class="fld" style="min-width:240px"><label for="c-search">Search</label><input id="c-search" placeholder="Name, team, phone or email" autocomplete="off"></div>
+    </div>
+    <div class="kpis" id="cust-kpis"></div>
+    <div class="tbl-wrap"><table class="wide" id="cust-table"></table></div>
+    <div class="panel">
+      <h2>Register a customer</h2>
+      <p class="note">For someone who books by phone or walks in. They can log in later by registering with the same email.</p>
+      <form class="row-form top" id="nc-form" novalidate></form>
+    </div>
+  </section>
+
+  <section class="view" id="view-emails" hidden>
+    <div>
+      <h1>Emails</h1>
+      <p class="lede">Two emails go out automatically: a booking confirmation straight away and a reminder the day before the game. In this demo, emails are listed here but not actually sent.</p>
+    </div>
+    <div class="panel"><h2>Due to send</h2><div class="stack" id="mail-due" style="margin-top:12px"></div></div>
+    <div class="panel"><h2>Sent</h2><div class="stack" id="mail-sent" style="margin-top:12px"></div></div>
+  </section>
+
+  <section class="view" id="view-owner" hidden>
+    <div>
+      <h1>Reports</h1>
+      <p class="lede">A summary of bookings and income for the next 7 days: how full each field is, what it will earn, memberships, and money kept or owed.</p>
+    </div>
+    <div class="kpis" id="own-kpis"></div>
+    <div class="two">
+      <div class="panel"><h2>Utilisation by field</h2><p class="note">Slots booked ÷ slots offered, next 7 days</p><div class="bars" id="util"></div></div>
+      <div class="panel"><h2>Booking value by field</h2><p class="note">Active bookings after discounts, next 7 days, RM</p><div class="bars" id="rev"></div></div>
+    </div>
+    <p class="note">Customers and bookings in this demo are made-up sample data. Fields, slot times, prices, memberships and fees are a sample setup to change in Setup. Changes are kept only in this browser.</p>
+  </section>
+
+  <section class="view" id="view-activity" hidden>
+    <div class="toolbar">
+      <div>
+        <h1>Activity log</h1>
+        <p class="lede">Who did what, and when: payments, no-shows, cancellations, refunds, credit, memberships and setup changes.</p>
+      </div>
+      <div class="fld" style="min-width:220px"><label for="log-who">Person</label><select id="log-who"></select></div>
+    </div>
+    <div class="tbl-wrap"><table class="compact" id="log-table"></table></div>
+  </section>
+
+  <section class="view" id="view-setup" hidden>
+    <div class="toolbar">
+      <div>
+        <h1>Setup</h1>
+        <p class="lede">Fields, slots and prices, deposit rules, booking questions and membership plans. Changes show up straight away for customers.</p>
+      </div>
+      <button class="btn ghost sm" type="button" id="reset-cfg">Reset to sample setup</button>
+    </div>
+    <div id="setup-body" class="view"></div>
+  </section>
+
+  <section class="view" id="view-billing" hidden>
+    <div>
+      <h1>Plan and payments</h1>
+      <p class="lede">Your PadangBooking subscription, and the bank account your customers pay into.</p>
+    </div>
+    <div class="plan-head" id="plan-head"></div>
+    <div class="tier-grid" id="plan-cards"></div>
+    <div class="panel">
+      <h2>How customers pay you</h2>
+      <p class="note" style="margin:6px 0 0">Customers pay deposits, balances and memberships by DuitNow QR or bank transfer, straight into this account. Cash and cards aren't taken.</p>
+      <form class="row-form top" id="vp-form" novalidate></form>
+    </div>
+    <div class="panel">
+      <h2>Subscription payments</h2>
+      <div class="tbl-wrap" style="margin-top:12px"><table class="compact" id="pay-hist"></table></div>
+    </div>
+    <div class="panel demo-tools">
+      <h2>Demo controls</h2>
+      <p class="note" style="margin:6px 0 12px">To show the trial reminders in a demo. These aren't part of the real product, and each one clears any subscription.</p>
+      <div class="actions" id="demo-tools"></div>
+    </div>
+  </section>
+</main>
+<dialog class="dlg" id="pay-dlg"><div class="dlg-in" id="pay-body"></div></dialog>
+<dialog class="dlg" id="alert-dlg"><div class="dlg-in" id="alert-body"></div></dialog>
+<div class="lock" id="lock" hidden><div class="panel lock-card" id="lock-card"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/app.js"></script>
+
+</body></html>
